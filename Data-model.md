@@ -27,6 +27,13 @@ The structure defines the model of the supported software by the provisioning ta
 * **Artifact**: binaries for a software module. Note: the decision which artifacts have to be downloaded are done on the device side.
 	* e.g. Full Package, Signatures, binary deltas
 
+# Entity Relationships
+
+The public defined entities and their relation which are reflected by the Management API.
+
+![Entity Relationships](http://sp.apps.bosch-iot-cloud.com/documentation/images/developerguide/concepts/EntityDataModel.png)
+
+
 # Deleting and Archiving SoftwareModules  
 
 When an user delete a _SoftwareModule_, the update server cannot simply remove all the corresponding data. Because when the SoftwareModule is already assigned to a _DistributionSet_ or was assigned to a target in the past, the SP update server has to make sure that remains a clean and full software history for every target. The history contains all information (eg. name, version) of the software, which was assigned to a specific target. Obviously storing the binary data of the artifacts is not necessary for the history purpose.
