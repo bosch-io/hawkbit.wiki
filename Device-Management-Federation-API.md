@@ -1,126 +1,220 @@
-# !!! DRAFT !!! #
+Currently the bodies of the messages based on JSON. The DMF API provides java classes which allow that the message body can be deserialize at runtime into a java object.
+Also can the java classes be used to serialize java objects into JSON bodies to send a message to _hawkBit_.
 
-This document describes the **DMF API**. This API is based on AMQP [(AMQP-Specification)](ht1tp://www.amqp.org/sites/amqp.org/files/amqp.pdf "AMQP-Specification"). The SP Update server provides a message queue (default: "*dmf_receiver*") on the corresponding Rabbit MQ service, which accepts all incoming messages.
+## Basics
 
-Every Service, which wants to communicate, has to offer a own queue, to which the SP update server can send messages. The name of this queue is sent
+There are three basic concepts of AMQP:
 
-## Authentication ##
-???
+Exchanges - what you publish to.
+Queues - what you consume from.
+Bindings - configuration that maps an exchange to a queue.
 
-## Regular update process ##
+**Queues** are just a place for receiving messages.  
+Bindings determine how messages get put in this place
+Queues can also be bound to multiple exchanges.  
 
-### Step 1: Creating a Thing on SP ###
+**Exchanges** are just publish messages.
+The user decide who can produce on an exchange and who can create bindings on that exchange for delivery to a specific queue.
 
-At the beginning every connecting service has to register its targets at the Sp update server. During the creating process the service has to send the name of the queue, which accepts messages, which are sent back from the Sp update server.
+For the communication _hawkBit_ will create all necessaries queues, exchanges and the bindings for the user.
+So the start is easily to communicate with _hawkBit_. The exchange name to sending a message is **dmf.exchange**.
+The queue name to receive a message is **sp_direct_queue**. The _hawkBit_ answer (if no reply to header is set) to the **sp.direct.exchange** which is bind to the **sp_direct_queue**.
+The user can set a reply to header (see chapter below), to change the default sender exchange.
 
-The message which is sent by the connecting service to the SP update service has to fulfill the following format. The connecting service has to set the attributes in the header. The name of the tenent (*tenant*, an unique identifier of the thing/target (*thingId*) and an string which identifies the sending service (*sender*). Furthermore it has to set the *replyTo*-Property which defines the name of the queue, which receives messages sent by the SP Update Server. The body of the message is not analyzed and can be empty.
+In the following chapter the message body, header and properties are described.
 
-**Header**
-<pre>
-type=THING_CREATED
-tenant=<b>#TENANTNAME#</b>
-thingId=<b>#ExampleDevice001#</b>
-sender=<b>#CONNECTORSERVICE#</b>
-</pre>
-**Properties**
-<pre>
-contentType=application/json
-replyTo=<b>#queue.which.accepts.messages.from.sp#</b>
-</pre>
-**Example Body**
-<pre> </pre>
+## Message send to _hawkBit_
+All message have to be send to the exchange **dmf.exchange**.
 
-### Step 2: Begin of update process ###
-Afterwards an distribution set can be assigned to the created thing. This can be done on the UI or with the REST API. To start the update process the SP update server sends a message over the registered queue back to the connecting service.
+### Message to register a thing
 
-Inside the message send from the Sp update service the header specifies the target which has to be updated. Therefor the *tenent* and the unique *thingId* are used. The body contains an identifier which defines the update process (*actionId*) and the information of the software modules. The *actionId* is important to send the progress of the update process to the server. The information about the software describes all modules which are included in the current update process, their identifier, their type, their version and the corresponding artifacts with the urls where the target can download the artifacts.
+| Message Header                      | Description                      | Type                                | Mandatory                                                    
+|-----------------------------|----------------------------------|-------------------------------------|----------------
+| type          | Type of the message              | Fixed string "THING_CREATED "       | true
+| thingId       | The ID of the registered thing   | String                              | true
+| sender        | Name of the message sender       | String                              | false
+| tenant        | The tenant this thing belongs to | String                              | false
 
-**Header**
-<pre>
-type=EVENT
-tenant=<b>#TENANTNAME#</b>
-thingId=<b>#ExampleDevice001#</b>
-topic=DOWNLOAD_AND_INSTALL
-</pre>
-**Properties**
-<pre>
-contentType=application/json
-</pre>
-**Example Body**
-<pre>
+
+| Message Properties                      | Description                      | Type                                | Mandatory                                                    
+|-----------------------------|----------------------------------|-------------------------------------|----------------
+| content_type                 | The content type of the payload  | String                              | true
+| reply_to                     | Exchange to reply to. The default is sp.direct.exchange which is bind to the sp_direct_queue             | String                              | false
+
+**Example Header**
+
+| Headers                               | MessageProperties               |                                                              
+|---------------------------------------|---------------------------------|
+| type=THING\_CREATED <br /> tenant=tenant123 <br /> thingId=abc  <br /> sender=Lwm2m   | content\_type=application/json <br /> reply_to (optional) =sp.connector.replyTo  
+
+
+### Message to send an action status event to _hawkBit_
+
+The Java representation is ActionUpdateStatus:
+
+| Header                      | Description                      | Type                                | Mandatory                                                    
+|-----------------------------|----------------------------------|-------------------------------------|--------------
+| type          | Type of the message              | Fixed string "EVENT"                | true
+| topic         | Topic to handle events different | Fixed string "UPDATE_ACTION_STATUS" | true
+| tenant        | The tenant this thing belongs to | String                              | false
+
+| Message Properties                      | Description                      | Type                                | Mandatory                                                    
+|-----------------------------|----------------------------------|-------------------------------------|----------------
+| content_type                 | The content type of the payload  | String                              | true
+
+Payload Template
+
+```json
 {
-"actionId":172,
+"actionId": long,
+"softwareModuleId": long,
+"actionStatus":"String",
+"message":["String"]
+}
+```
+Possible actionStatus
+
+| Header          | Description                        |                                                
+|-----------------|------------------------------------|
+| DOWNLOAD        | device is downloading               |
+| RETRIEVED       | device management service has retrieved something          |
+| RUNNING         | Update is running                  |
+| FINISHED        | Update process finished successful |
+| ERROR           | Error during update process        |
+| WARNING         | Warning during update process      |
+| CANCELED        | Cancel update process successful     |
+| CANCEL_REJECTED | Cancel update process has been rejected      |
+
+
+**Example Header and Payload**
+
+| Headers                               | MessageProperties               |                                                                           
+|---------------------------------------|---------------------------------|
+| type=EVENT  <br /> tenant=tenant123 <br /> topic=UPDATE\_ACTION\_STATUS   | content_type=application/json  
+
+```json
+{
+"actionId":137,
+"softwareModuleId":17,
+"actionStatus":"DOWNLOAD",
+"message":["The download has started"]
+}
+```
+
+### Message to cancel an update task
+
+| Header                      | Description                      | Type                                | Mandatory                                                    
+|-----------------------------|----------------------------------|-------------------------------------|----------------
+| type          | Type of the message              | Fixed string "Event"                | true
+| thingId       | The ID of the registered thing   | String                              | true
+| topic         | Topic to handle events different | Fixed string "CANCEL_DOWNLOAD"      | true
+| tenant        | The tenant this thing belongs to | String                              | false
+
+| Message Properties                      | Description                      | Type                                | Mandatory                                                    
+|-----------------------------|----------------------------------|-------------------------------------|----------------
+| content_type                 | The content type of the payload  | String                              | true
+
+**Example Header**
+
+| Headers                               | MessageProperties               |                                                              
+|---------------------------------------|---------------------------------|
+| type=EVENT <br /> tenant=tenant123 <br /> thingId=abc  <br /> topic=CANCEL\_DOWNLOAD   | content_type=application/json  
+
+
+After this message has been send an action status event with either actionStatus=CANCELED or actionStatus=CANCEL_REJECTED has to be returned.
+
+**Example Header and Payload when cancellation is successful**
+
+| Headers                               | MessageProperties               |                                                                           
+|---------------------------------------|---------------------------------|
+| type=EVENT  <br /> tenant=tenant123 <br /> topic=UPDATE\_ACTION\_STATUS   | content_type=application/json  
+
+```json
+{
+"actionId":137,
+"softwareModuleId":17,
+"actionStatus":"CANCELED",
+"message":["The update was cancel."]
+}
+```
+
+**Example Header and Payload when cancellation was rejected**
+
+| Headers                               | MessageProperties               |                                                                           
+|---------------------------------------|---------------------------------|
+| type=EVENT  <br /> tenant=tenant123 <br /> topic=UPDATE\_ACTION\_STATUS   | content_type=application/json  
+
+```json
+{
+"actionId":137,
+"softwareModuleId":17,
+"actionStatus":"CANCEL_REJECTED",
+"message":["The cancel was not possible since the target sent an unexpected response."]
+}
+```
+## Messages send by _hawkBit_
+All messages from _hawkBit_ will send to the **sp_direct_queue** or the sended reply to property.
+
+### Message sent by _hawkBit_ to initialize an update task
+
+
+| Header                      | Description                      | Type                                | Mandatory                                                    
+|-----------------------------|----------------------------------|-------------------------------------|----------------
+| type          | Type of the message              | Fixed string "EVENT"                | true
+| thingId       | The ID of the registered thing   | String                              | true
+| topic         | Topic to handle events different | Fixed string "DOWNLOAD_AND_INSTALL" | true
+| tenant        | The tenant this thing belongs to | String                              | false
+
+
+| Message Properties                      | Description                      | Type                                | Mandatory                                                    
+|-----------------------------|----------------------------------|-------------------------------------|----------------
+| content_type                 | The content type of the payload  | String                              | true
+
+The Java representation is DownloadAndUpdateRequest:
+
+
+Payload Template
+
+```json
+{
+"actionId": long,
 "softwareModules":[
     {
-    "moduleId":6,
+    "moduleId": long,
+    "moduleType":"String",
+    "moduleVersion":"String",
+    "artifacts":[
+        {
+        "urls":{
+            "coap":"String",
+            "http":"String",
+            "https":"String"
+            }
+        }]
+    }]
+}
+```
+
+**Example Header and Payload**
+
+| Headers                               | MessageProperties               |                                                                           
+|---------------------------------------|---------------------------------|
+| type=EVENT  <br /> tenant=tenant123 <br /> thingId=abc  <br /> topic=DOWNLOAD\_AND\_INSTALL   | content_type=application/json  
+
+```json
+{
+"actionId":137,
+"softwareModules":[
+    {
+    "moduleId":7,
     "moduleType":"firmware",
     "moduleVersion":"7.7.7",
     "artifacts":[
         {
         "urls":{
-            "coap":"coap://bumlux.test",
-            "http":"coap://bumlux.test"}
+            "coap":"coap://download-from-url.com",
+            "http":"coap://download-from-url.com"}
         }]
     }]
 }
-</pre>
-
-### Step 3: Sending the state update process <a name="sendingactionstate"></a>###
-
-During the update progress the connected service can inform the sp update service about the progress and eventual warnings or errors. Therefore the *actionId* and the *softwareModuleId* are used to specify for which process and for which software module the progress update is for. Additionally in the Body there is a field *actionStatus*. This field is used to describe the type of the progress update and there are several allowed values:
-
-- **RETRIEVED**: general acknowledge message
-- **DOWNLOAD**: describes all messages related to the download prorgess
-- **RUNNING**:
-- **WARNING**: A smaller problem which influence the update process, but no need for stop it.
-- **ERROR**: A big issues which not allows continuing the update process.
-- **FINISHED**: Successfully finished the update process.
-- **CANCELED**: Response to a cancel request, when the process is canceled.
-- **CANCEL_REJECTED**: Response to a cancel request, when canceling is not possible.
-
-The update process is marked as running until the connected Server sends a **FINISHED**, an **ERROR** or a **CANCELED** message. Additionally the connected service can put some human readable information into the message, which describes the state of the action more detailed.
-
-**Header**
-<pre>
-type=EVENT
-tenant=<b>#TENANTNAME#</b>
-topic=UPDATE_ACTION_STATUS
-</pre>
-**Properties**
-<pre>
-contentType=application/json
-</pre>
-**Example Body**
-
-<pre>
-{
-"actionId":115,
-"softwareModuleId":3,
-"actionStatus":"DOWNLOAD",
-"message":["The download has started"]
-}
-</pre>
-
-## Cancel process ##
-
-During the update process the SP update server has the chance to cancel an update. Therefore it sends the following message. This message includes the *tenant* and the corresponding *thingId* on theheader.
-
-**Header**
-<pre>
-type=EVENT
-tenant=<b>#TENANTNAME#</b>
-thingId=<b>#ExampleDevice001#</b>
-topic=CANCEL_DOWNLOAD
-</pre>
-**Properties**
-<pre>
-contentType=application/json
-</pre>
-**Example Body**
-<pre>
-
-</pre>
-
-Receiving this message the connected service has to decide if an update can be canceled or not. If it is the update has to be canceled and a **CANCELED** message has to be sent to the SP server. Otherwise a **CANCEL_REJECTED** message has to be sent.
-
- ![](src/images/dmfa_cancel_response.png)
+```
