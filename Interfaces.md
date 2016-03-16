@@ -1,8 +1,17 @@
-# Device Integration
-There are two device integration APIs provided by the hawkbit update server.
-* [Direct Device Integration API (HTTP)](https://github.com/eclipse/hawkbit/wiki/DDIA)
-* [Device Management Federation API (AMQP)](https://github.com/eclipse/hawkbit/wiki/DMFA)
+Eclipse hawkBit offers developers multiple options to integrate.
 
-# Repository Management and Software Update
-* Management API (REST)
-* Management UI
+## Application Integration
+
+The _hawkBit_ update server offers a _Management API_ hat allows applications to manage the repository and trigger provisioning operations. It is in general feature compliant with the _Management UI_. However, small differences may occur here and there. The authentication and authorization structure is identical, i.e. a user can login both at Management API and UI with the same credentials and has the same permissions available.
+
+## Device Integration
+
+For device integration two options exist.
+
+The [Direct Device Integration API](https://github.com/eclipse/hawkbit/wiki/Direct-Device-Integration_API) allows direct integration from the device to the _hawkBit_ server. It has been designed with simplicity in mind as its is fully focused on software update. It allows device integrators to separate concerns by means of having distinguished channels for business data and general device management tasks on one side and software update on the other. As a result it is possible keep the _live saving_ provisioning process controller on the device separate from the more complex business functionality. A benefit of such an architecture should not be underestimated.
+
+As result of such a simple HTTP/REST/Json based API even a mayor back end migration or desaster can be covered with simple web server hosting a text file that contains only the command to update one more time to execute a migration on the device. The API was designed on purpose in way to have that last resort even if we plan that this will never be necessary.
+
+The [Device Management Federation API](https://github.com/eclipse/hawkbit/wiki/Device-Management-Federation-API) however allows to combine the business data and _hawkBit_ connectivity. This is especially use full if a constrained device cannot handle a TLS/HTTP connection, is supporting a standard device management protocol that covers also the software update part (e.g. TR-069, OMA-DM, LWM2M) or the device is already connect and _hawkBit_ is introduced later on.
+
+The decision for the right device integration path is up to the integration party.
