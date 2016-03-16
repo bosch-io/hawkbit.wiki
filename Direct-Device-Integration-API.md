@@ -1,8 +1,5 @@
-
-
-Currently the bodies of the messages based on JSON. Therefore the DMF API provide java classes.
-With the the help of this java classes the message body can be deserialize at runtime into java object.
-Also can the java classes use to be serialize java objects into JSON bodies to send a message to _hawkBit_.
+Currently the bodies of the messages based on JSON. The DMF API provides java classes which allow that the message body can be deserialize at runtime into a java object.
+Also can the java classes be used to serialize java objects into JSON bodies to send a message to _hawkBit_.
 
 ## Basics
 
@@ -79,8 +76,8 @@ Possible actionStatus
 
 | Header          | Description                        |                                                
 |-----------------|------------------------------------|
-| DOWNLOAD        | Lwm2m is downloading               |
-| RETRIEVED       | Lwm2m retrieved something          |
+| DOWNLOAD        | device is downloading               |
+| RETRIEVED       | device management service has retrieved something          |
 | RUNNING         | Update is running                  |
 | FINISHED        | Update process finished successful |
 | ERROR           | Error during update process        |

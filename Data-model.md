@@ -1,5 +1,3 @@
-# Data Model Overview
-
 The hawkBit data model is a has enough flexibility to define complex software structures, e.g. operating system, runtimes, apps, different kind of artifacts on one side and simplicity compared to the capabilities of a full blown configuration management.
 
 It does define a hierarchy of software that starts with a distribution, which can have (sub-)modules and these may have multiple artifacts on one side. However, it does not consider any kind of dependency definitions between modules or artifacts. As a result dependency checks if necessary have to be done outside SP, i.e. on the device itself or before the entity creation in SP by the origin.
