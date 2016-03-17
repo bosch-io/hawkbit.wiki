@@ -1,5 +1,8 @@
 This API is based on HTTP standards and based on a polling mechanism.
-The hawkbit update server provides REST resources which are consumed by the device to retrieve software update tasks.
+
+The _hawkbit_ update server provides REST resources which are consumed by the device to retrieve software update tasks.
+
+Note: in DDI the target is identified using a  **controllerId**. Controller is used as a term for the actual service/client on the device. That allows users to have in some cases even multiple clients on the same target for different tasks, e.g. Firmware update and App management.
 
 
 ##### Base Poll Resource

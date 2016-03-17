@@ -1,13 +1,12 @@
-Currently the bodies of the messages based on JSON. The DMF API provides java classes which allow that the message body can be deserialize at runtime into a java object.
-Also can the java classes be used to serialize java objects into JSON bodies to send a message to _hawkBit_.
+Currently the bodies of the messages based on JSON. The DMF API provides java classes which allows that the message body can be deserialized at runtime into a java object. Also can the java classes be used to serialize java objects into JSON bodies to send a message to _hawkBit_.
 
 ## Basics
 
 There are three basic concepts of AMQP:
 
-Exchanges - what you publish to.
-Queues - what you consume from.
-Bindings - configuration that maps an exchange to a queue.
+- Exchanges - what you publish to.
+- Queues - what you consume from.
+- Bindings - configuration that maps an exchange to a queue.
 
 **Queues** are just a place for receiving messages.  
 Bindings determine how messages get put in this place
@@ -19,9 +18,12 @@ The user decide who can produce on an exchange and who can create bindings on th
 For the communication _hawkBit_ will create all necessaries queues, exchanges and the bindings for the user.
 So the start is easily to communicate with _hawkBit_. The exchange name to sending a message is **dmf.exchange**.
 The queue name to receive a message is **sp_direct_queue**. The _hawkBit_ answer (if no reply to header is set) to the **sp.direct.exchange** which is bind to the **sp_direct_queue**.
+
 The user can set a reply to header (see chapter below), to change the default sender exchange.
 
 In the following chapter the message body, header and properties are described.
+
+Note: the DMF protocol was in its design intended to be open for other non update use cases (e.g. by [Eclipse Hono](https://github.com/eclipse/hono). As a result DMF uses the term **thing** and not **target** but they are actually synonyms in this case.
 
 ## Message send to _hawkBit_
 All message have to be send to the exchange **dmf.exchange**.

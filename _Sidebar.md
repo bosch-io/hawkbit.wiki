@@ -2,5 +2,7 @@
 * [Concepts](https://github.com/eclipse/hawkbit/wiki/concepts)
  * [Data model](https://github.com/eclipse/hawkbit/wiki/Data-model)
  * [Interfaces](https://github.com/eclipse/hawkbit/wiki/Interfaces)
+  * [DDI](https://github.com/eclipse/hawkbit/wiki/Direct-Device-Integration-API)
+  * [DMF](https://github.com/eclipse/hawkbit/wiki/Device-Management-Federation-API)
 * [Guides](https://github.com/eclipse/hawkbit/wiki/guides)
 * [Drafts](https://github.com/eclipse/hawkbit/wiki/drafts)
