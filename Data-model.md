@@ -40,4 +40,4 @@ The delete process which is performed, when there are historical connections to 
 
 Just in case there are no connections to _DistributionSets_ and targets the server will perform a **HardDelete**. This process deletes all stored data, including all meta information.
 
-Note: in case of of a _SoftDelete_ the unique constraints are still in place, i.e. you cannot create an entity with the same name/key. This constraint might be removed in future versions as the impact on the user experience suffers (i.e. he does not see the soft deleted module but cannot create a new one).
+Note: in case of of a _SoftDelete_ the unique constraints are still in place, i.e. you cannot create an entity with the same name/key. This constraint might be removed in future versions because of the impact on the user experience (i.e. he does not see the soft deleted module but cannot create a new one).
