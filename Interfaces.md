@@ -1,5 +1,7 @@
 [[images/hawkBit_overview.png]]
 
+# Graphical User Interface
+
 To get started _hawkBit_ offers a [Management UI](https://github.com/eclipse/hawkbit/wiki/Management-UI) that allows operators to manage the repository and trigger provisioning operations.
 
 In addition Eclipse _hawkBit_ offers developers multiple options to integrate.
