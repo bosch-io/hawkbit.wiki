@@ -9,7 +9,7 @@ The API is protected and needs authentication and authorization based on the sec
 
 _hawkBit_ provides an consistent Management API interface that guarantees backwards compatibility for future releases by version control.
 
-The current version of the Management API is `version 1 (v1)` with the URI http://sp.apps.bosch-iot-cloud.com/rest/v1/
+The current version of the Management API is `version 1 (v1)` with the URI http://localhost:8080/rest/v1/
 
 ## API Resources
 
@@ -32,11 +32,6 @@ Available Management APIs resources are:
 * [Rollouts](http://sp.apps.bosch-iot-cloud.com/documentation/developerguide/apispecifications/managementapi/rollouts.html)
 
 
-## Query parameter
-
-For filtering, sorting and paging as well as using the Feed Item Query Language (FIQL) see chapter: [Query Parameters](managementapi/queryparameters.html)
-
-
 ## Headers
 
 For all request an `Authorization` header has to be set.
@@ -44,7 +39,7 @@ For all request an `Authorization` header has to be set.
 * Username: `Tenant\username`
 * Password: `password`
 
-Also have a look to the [Security](../../general/security.html) chapter.
+Also have a look to the Security chapter.
 
 In addition, for POST and PUT requests the `Content-Type` header has to be set. Accepted content-types are.
 
@@ -61,15 +56,15 @@ A distributionset entity may have for example URIs to artifacts, softwaremodules
 ```json
 "_links": {
     "artifacts": {
-        "href": "https://sp.apps.bosch-iot-cloud.com/rest/v1/softwaremodules/83/artifacts"
+        "href": "http://localhost:8080/rest/v1/softwaremodules/83/artifacts"
     },
     "self": {
-        "href": "https://sp.apps.bosch-iot-cloud.com/rest/v1/softwaremodules/83"
+        "href": "http://localhost:8080/rest/v1/softwaremodules/83"
     },
     "type": {
-        "href": "https://sp.apps.bosch-iot-cloud.com/rest/v1/softwaremoduletypes/43"
+        "href": "http://localhost:8080/rest/v1/softwaremoduletypes/43"
     },
     "metadata": {
-        "href": "https://sp.apps.bosch-iot-cloud.com/rest/v1/softwaremodules/83/metadata?offset=0&limit=50"
+        "href": "http://localhost:8080/rest/v1/softwaremodules/83/metadata?offset=0&limit=50"
     }
 ```
