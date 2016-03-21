@@ -22,7 +22,7 @@ Supported HTTP-methods are:
 
 Available Management APIs resources are:
 
-* [Targets](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/targets-api-guide.html
+* [Targets](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/targets-api-guide.html)
 * [Distributionsets](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsets-api-guide.html)
 * [Distributionsettypes](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsettypes-api-guide.html)
 * [Softwaremodules](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/softwaremodules-api-guide.html)
