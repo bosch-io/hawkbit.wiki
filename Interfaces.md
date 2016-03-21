@@ -1,9 +1,11 @@
-Eclipse hawkBit offers developers multiple options to integrate.
-
 [[images/hawkBit_overview.png]]
 
+To get started _hawkBit_ offers a [Management UI](https://github.com/eclipse/hawkbit/wiki/Management-UI) that allows operators to manage the repository and trigger provisioning operations.
+
+In addition Eclipse _hawkBit_ offers developers multiple options to integrate.
+
 # Application Integration
-The _hawkBit_ update server offers a _Management API_ hat allows applications to manage the repository and trigger provisioning operations. It is in general feature compliant with the _Management UI_. However, small differences may occur here and there. The authentication and authorization structure is identical, i.e. a user can login both at Management API and UI with the same credentials and has the same permissions available.
+The _hawkBit_ [Management API](https://github.com/eclipse/hawkbit/wiki/Management-API) allows applications to manage the repository and trigger provisioning operations. It is in general feature compliant with the _Management UI_. However, small differences may occur here and there. The authentication and authorization structure is identical, i.e. a user can login both at Management API and UI with the same credentials and has the same permissions available.
 
 # Device Integration
 For device integration two options exist.
