@@ -25,6 +25,8 @@ The structure defines the model of the supported software by the provisioning ta
 * **Artifact**: binaries for a software module. Note: the decision which artifacts have to be downloaded are done on the device side.
 	* e.g. Full package, signatures, binary deltas
 
+[[images/packagemodel.png]]
+
 # Entity Relationships
 
 The public defined entities and their relation which are reflected by the Management API.

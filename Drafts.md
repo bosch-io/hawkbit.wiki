@@ -1,1 +1,4 @@
-Topics that in in discussion for future hawkBit development
+Topics that in in discussion for future hawkBit development:
+
+# Release 0.2
+- [Rollout Management](https://github.com/eclipse/hawkbit/wiki/RolloutManagement) 

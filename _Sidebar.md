@@ -1,6 +1,16 @@
-* [Home](https://github.com/eclipse/hawkbit/wiki)
-* [Concepts](https://github.com/eclipse/hawkbit/wiki/concepts)
- * [Data model](https://github.com/eclipse/hawkbit/wiki/Data-model)
- * [Interfaces](https://github.com/eclipse/hawkbit/wiki/Interfaces)
-* [Guides](https://github.com/eclipse/hawkbit/wiki/guides)
-* [Drafts](https://github.com/eclipse/hawkbit/wiki/drafts)
+- [Home](https://github.com/eclipse/hawkbit/wiki)
+
+# Concepts
+- [Overview](https://github.com/eclipse/hawkbit/wiki/concepts)
+- [Data model](https://github.com/eclipse/hawkbit/wiki/Data-model)
+- [Interfaces](https://github.com/eclipse/hawkbit/wiki/Interfaces)
+ - [Management UI](https://github.com/eclipse/hawkbit/wiki/Management-UI)
+ - [Management API](https://github.com/eclipse/hawkbit/wiki/Management-API)
+ - [DDI API](https://github.com/eclipse/hawkbit/wiki/Direct-Device-Integration-API)
+ - [DMF API](https://github.com/eclipse/hawkbit/wiki/Device-Management-Federation-API)
+
+# Guides
+- [Overview](https://github.com/eclipse/hawkbit/wiki/guides)
+
+# Drafts
+- [Overview](https://github.com/eclipse/hawkbit/wiki/drafts)
