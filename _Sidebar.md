@@ -3,6 +3,7 @@
 # Concepts
 - [Overview](https://github.com/eclipse/hawkbit/wiki/concepts)
 - [Data model](https://github.com/eclipse/hawkbit/wiki/Data-model)
+- [Target State Machine](https://github.com/eclipse/hawkbit/wiki/Target-State-Machine)
 - [Interfaces](https://github.com/eclipse/hawkbit/wiki/Interfaces)
  - [Management UI](https://github.com/eclipse/hawkbit/wiki/Management-UI)
  - [Management API](https://github.com/eclipse/hawkbit/wiki/Management-API)
