@@ -12,6 +12,7 @@
 
 # Guides
 - [Overview](https://github.com/eclipse/hawkbit/wiki/guides)
+ - [Theme Customization](https://github.com/eclipse/hawkbit/wiki/Theme-Customization-Guide)
 
 # Drafts
 - [Overview](https://github.com/eclipse/hawkbit/wiki/drafts)
