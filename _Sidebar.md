@@ -2,6 +2,7 @@
 
 # Concepts
 - [Overview](https://github.com/eclipse/hawkbit/wiki/concepts)
+- [Architecture](https://github.com/eclipse/hawkbit/wiki/Architecture)
 - [Data model](https://github.com/eclipse/hawkbit/wiki/Data-model)
 - [Target State Machine](https://github.com/eclipse/hawkbit/wiki/Target-State-Machine)
 - [Interfaces](https://github.com/eclipse/hawkbit/wiki/Interfaces)
@@ -12,6 +13,8 @@
 
 # Guides
 - [Overview](https://github.com/eclipse/hawkbit/wiki/guides)
+ - [Build & Run complete hawkBit](https://github.com/eclipse/hawkbit/wiki/Run-hawkBit)
+ - [Theme Customization Guide](https://github.com/eclipse/hawkbit/wiki/Theme-Customization-Guide)
 
 # Drafts
 - [Overview](https://github.com/eclipse/hawkbit/wiki/drafts)
