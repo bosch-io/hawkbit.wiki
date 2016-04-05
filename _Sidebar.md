@@ -13,8 +13,8 @@
 
 # Guides
 - [Overview](https://github.com/eclipse/hawkbit/wiki/guides)
- - [Build & Run complete hawkBit](https://github.com/eclipse/hawkbit/wiki/Run-hawkBit)
- - [Theme Customization](https://github.com/eclipse/hawkbit/wiki/Theme-Customization-Guide)
+- [Build & Run complete hawkBit](https://github.com/eclipse/hawkbit/wiki/Run-hawkBit)
+- [Theme Customization](https://github.com/eclipse/hawkbit/wiki/Theme-Customization-Guide)
 
 # Drafts
 - [Overview](https://github.com/eclipse/hawkbit/wiki/drafts)
