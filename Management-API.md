@@ -48,7 +48,7 @@ In addition, for POST and PUT requests the `Content-Type` header has to be set. 
 
 ## Request Body
 
-Besides the relevant data (name, description, createdBy etc.) of a resource entity, a resource entity also has URIs (`_links`) to linked resources entities.
+Besides the relevant data (name, description, createdBy etc.) of a resource entity, a resource entity also has URIs (`_links`) to linked resource entities.
 
 A distributionset entity may have for example URIs to artifacts, softwaremodules, softwaremoduletypes and metadata.
 
