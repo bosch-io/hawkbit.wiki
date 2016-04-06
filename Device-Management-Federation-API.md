@@ -1,4 +1,4 @@
-Currently bodies of messages are based on JSON. The DMF API provides java classes which allows that the message body can be deserialized at runtime into a java object. Also can the java classes be used to serialize java objects into JSON bodies to send a message to _hawkBit_.
+Currently bodies of messages are based on JSON. The DMF API provides java classes which allows that the message body can be deserialized at runtime into a java object. Also java classes can be used to serialize java objects into JSON bodies to send a message to _hawkBit_.
 
 ## Basics
 
