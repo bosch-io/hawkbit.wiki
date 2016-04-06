@@ -84,7 +84,7 @@ see [example app](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbi
 
 This has to be done before the device simulator is started. _hawkBit_ creates the mandatory tenant metadata with first login into either Management UI or API (which is done by this client).
 
-However, this not done by DMF which is in fact used by the device simulator, i.e. with put calling Management first _hawkBit_ would drop all DMF messages as the tenant is unknown.
+However, this is not done by DMF which is in fact used by the device simulator, i.e. with put calling Management first _hawkBit_ would drop all DMF messages as the tenant is unknown.
 
 ### Compile & Run device simulator (optional).
 
