@@ -155,7 +155,7 @@ After this message has been send an action status event with either actionStatus
 }
 ```
 ## Messages send by _hawkBit_
-All messages from _hawkBit_ will send to the **sp_direct_queue** or the sended reply to property.
+All messages from _hawkBit_ will be send to the **sp_direct_queue** or the sended reply to property.
 
 ### Message sent by _hawkBit_ to initialize an update task
 
