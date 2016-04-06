@@ -14,9 +14,9 @@ Theme resources can also be accessed from application code as ThemeResource obje
 
 This location is fixed -- the VAADIN folder contains static resources that are served by the Vaadin servlet. The servlet augments the files stored in the folder by resources found from corresponding VAADIN folders contained in JARs in the class path.The base theme and all the corresponding custom themes are placed under the above mentioned folder.
 
-If a new custom theme has to be created, it should always be place under the arc/main/resources/VAADIN/themes/ folder.
+If a new custom theme has to be created, it should always be placed under the src/main/resources/VAADIN/themes/ folder.
 
-Every custom themes should always refer the base theme and customization can be done by the use of variables mentioned in the XXXXvariable.scss. For details of the creation of the custom theme please refer the next section.
+Every custom theme should always refer the base theme and customization can be done by the use of variables mentioned in the XXXXvariable.scss. For details of the creation of the custom theme please refer the next section.
 
 # Procedure to create a theme
 - Create a new folder **"XXXtheme"** (significant to the new theme) under src/main/resources/VAADIN/themes/ folder.
