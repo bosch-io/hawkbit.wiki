@@ -1,10 +1,10 @@
-Software update operations in large scale IoT scenarios with hundred of thousands of devices require special handling.
+Software update operations in large scale IoT scenarios with hundreds of thousands of devices require special handling.
 
 That includes:
 - _Technical Scalability_ by means of horizontal scale of the _Rollouts_ server cluster in the cloud.
 - _Global_ artifact _content delivery_ capacities.
 - _Functional Scalability_ by means of:
-  - secure handling of large volumes of devices at rollout creation time.
+  - Secure handling of large volumes of devices at rollout creation time.
   - Monitoring of the rollout progress.
   - Emergency rollout shutdown in case of problems on to many devices.
 
@@ -12,7 +12,7 @@ That includes:
 
 Eclipse _hawkBit_ sees these capabilities under the term Rollout Management.
 
-The following capabilities are currently supported _Rollout Management_:
+The following capabilities are currently supported by the _Rollout Management_:
 - Create, update and start of rollouts.
   - Selection of targets as input for the rollout based on _target filter_ functionality.
   - Selection of a _DistributionSet_.
