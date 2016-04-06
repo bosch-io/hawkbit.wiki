@@ -34,7 +34,7 @@ Available Management APIs resources are:
 
 ## Headers
 
-For all request an `Authorization` header has to be set.
+For all requests an `Authorization` header has to be set.
 
 * Username: `Tenant\username`
 * Password: `password`
