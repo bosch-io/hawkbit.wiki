@@ -154,8 +154,8 @@ After this message has been send an action status event with either actionStatus
 "message":["The cancel was not possible since the target sent an unexpected response."]
 }
 ```
-## Messages send by _hawkBit_
-All messages from _hawkBit_ will be send to the **sp_direct_queue** or the sended reply to property.
+## Messages sent by _hawkBit_
+All messages from _hawkBit_ will be sent to the **sp_direct_queue** or the sended reply to property.
 
 ### Message sent by _hawkBit_ to initialize an update task
 
