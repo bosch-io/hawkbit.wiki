@@ -29,7 +29,7 @@ In addition we believe the software update process to be relatively **independen
 
 Software update itself is often seen as a sub process of general device management. In fact, most device management systems include functionality for triggering groups of devices to perform an update, usually accompanied by an artifact repository and basic reporting and monitoring capabilities. This is true for both systems specifically targeting IoT as well as systems originating from the mobile area.
 
-Existing **device management systems** usually **lack** the capability to **efficiently organize roll outs at IoT scale**, e.g. splitting the roll out into sub groups, cascading them, automatically stopping the roll out after a defined error threshold etc. They are also usually restricted to a single device management protocol, either a proprietary one or one of the existing standard protocols like LWM2M, OMA-DM or TR-069. Even if they suppport more than one such protocol, they are often a result of the device management protocol they started with and restricted in their adoption capabilities to others.
+Existing **device management systems** usually **lack** the capability to **efficiently organize roll outs at IoT scale**, e.g. splitting the roll out into sub groups, cascading them, automatically stopping the roll out after a defined error threshold etc. They are also usually restricted to a single device management protocol, either a proprietary one or one of the existing standard protocols like LWM2M, OMA-DM or TR-069. Even if they support more than one such protocol, they are often a result of the device management protocol they started with and restricted in their adoption capabilities to others.
 
 At the same time the wide functional scope of a full fledged **device management system introduces unnecessary (and unwanted) complexity** to many IoT projects. This is particularly true for IoT solutions working with constrained devices where requirements regarding generic device management are often very limited only but a secure & reliable software update process is still mandatory.
 
@@ -46,3 +46,11 @@ As a result we have the need for a domain independent solution
 * **Reliability**: software update as the last line of defense against device faults and vulnerabilities.
 * **Managed device complexity**: device topologies inside each individual provisioning target.
 * **Integration flexibility**: connect and integrate through various (non-)standardized device management protocols directly or through federated device managements.
+
+# Presentations
+- 09/23/2015 - [Eclipse IoT Working Group meeting](http://sp-collateral.apps.bosch-iot-cloud.com/slides/hawkBitProposal20150923.html)
+- 11/04/2015 - [EclipseCon Europe 2015](http://sp-collateral.apps.bosch-iot-cloud.com/slides/eclipseCon2015.html)
+- 03/09/2016 - [EclipseCon North America 2016](http://sp-collateral.apps.bosch-iot-cloud.com/slides/eclipseConNA2016.html)
+
+# Solutions based on _Eclipse hawkBit_
+- [Bosch IoT Rollouts](https://sp.apps.bosch-iot-cloud.com)
