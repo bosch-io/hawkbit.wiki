@@ -5,10 +5,10 @@
 State      | Description
 ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 UNKNOWN    | Set by default for a pre-commissioned target until first status update received from the target. Is the initial starting point for targets created by UI or management API.
-IN_SYNC    | Assigned _DistributionSet_ is installed.
-PENDING    | Installation of assigned _DistributionSet_ is not yet confirmed.
-ERROR      | Installation of assigned _DistributionSet_ has failed.
-REGISTERED | Target registered at the update server but no _DistributionSet_ assigned. Is the initial starting point for plug-and-play devices.
+IN_SYNC    | Assigned _Distribution Set_ is installed.
+PENDING    | Installation of assigned _Distribution Set_ is not yet confirmed.
+ERROR      | Installation of assigned _Distribution Set_ has failed.
+REGISTERED | Target registered at the update server but no _Distribution Set_ assigned. Is the initial starting point for plug-and-play devices.
 
 # Transitions
 [[images/TargetStatusStates.png]]

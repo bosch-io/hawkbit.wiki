@@ -10,6 +10,7 @@
  - [Management API](https://github.com/eclipse/hawkbit/wiki/Management-API)
  - [DDI API](https://github.com/eclipse/hawkbit/wiki/Direct-Device-Integration-API)
  - [DMF API](https://github.com/eclipse/hawkbit/wiki/Device-Management-Federation-API)
+- [Security](https://github.com/eclipse/hawkbit/wiki/Security)
 
 # Guides
 - [Overview](https://github.com/eclipse/hawkbit/wiki/guides)

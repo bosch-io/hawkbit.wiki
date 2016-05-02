@@ -1,4 +1,4 @@
-The _hawkBit_ Management UI provides several views for the different use cases.
+The _hawkBit_ Management UI provides several views for the different use cases:
 
 - _Deployment Management_ view for target administration and manual deployment.
 - _Distribution Management_ view software repository metadata management.
@@ -10,7 +10,7 @@ The _hawkBit_ Management UI provides several views for the different use cases.
 ## Purpose
 Target status overview, target management and manual deployments.
 
-## Feature overview
+## Feature explained
 - Target Status: check status of all targets.
 - Target list allows filters based on:
   - Assigned/installed _DistributionSet_ (drag and drop a set on the filter icon on the top of the list)
@@ -27,12 +27,16 @@ Target status overview, target management and manual deployments.
 - Delete sets, tags or targets by dragging them on delete icon.
 - Select _Target_ to see _Action_ History.
 - Bulk target upload: create bulk targets by upload.
-  - Expected file type : csv.
-  - Expected file format : Each line with two values (ControlerID,TargetName).ControlerID is mandatory.
-  - Example :  
-  - Controller_id_1,target1   
-  - Controller_id_2,target2
-  - Select distribution set and tag for assignment.
+
+
+Hints for bulk upload:
+- Expected file type : csv.
+- Expected file format : Each line with two values (ControllerID,Target Name). ControllerID is mandatory.
+- Example:
+```
+Controller_id_1,targetName1
+Controller_id_2,targetName2
+```
 
 ![Deployment Management view](images/ui/deployment_mgmt.png)
 
@@ -78,12 +82,12 @@ Software rollout in large scale, rollout status overview and rollout management.
   - _Trigger threshold_ to define the percentage of installation to be completed , to trigger the start of next group
   - _Error threshold_ defines the percentage of error tolerance of a group before calling for a emergency shutdown of a rollout
 
-## Note
-- Deletion of targets which are in a rollout, changes the rollout statistics.
-
 ![Rollout Management view](images/ui/rollout_mgmt.png)
 
 ![Rollout Management view](images/ui/rollout_groups.png)
+
+## Note
+- Deletion of targets which are in a rollout, changes the rollout statistics.
 
 # Target Filter Management
 ## Purpose
@@ -92,13 +96,13 @@ Custom target filter overview and filter management.
 ## Features explained
 - Custom target filter allows user to filter targets by defining custom query.
 - Displays custom target filter list and user can search any particular filter.
-- Create , update and delete features are supported for target filters.
+- Create, update and delete features are supported for target filters.
 
 ## How to Filter
 The basic syntax to filter is: `field<basic_operator>value <composite_operator> field<basic_operator>value <...>`
-- `field`: is the name of the resource field. To see on which target fields filtering is possible, go to [Entity Definitions](../general/entitydatamodel.html#entitydefinitions) and have a look to the column "Filter Parameter" of the Common and Target table.
+- `field`: is the name of the resource field.
 - `value`: is the value of the target field
-- `<basic_operator>`: Are operators to do simple queries: Supported basic operators are:
+- `<basic_operator>`: Are operators to do simple queries. Supported basic operators are:
   - `==` : equal
   - `!=` : not equal
   - Use `=IN=` for 'in' parameter.(Example: name=IN=(target1,target2).
@@ -121,6 +125,6 @@ name==\*SHC\* and description==\*SHC\*                                          
 name==CCU* and updatestatus==pending                                                       | Gives all targets with their name starting with ‘CCU’ and which are in ‘pending’ state.
 (assignedds.name==‘ECU-DS’ and description==test) or updatestatus!=error                   | Gives all targets which are either assigned to ‘ECU-DS’ and have description equals to ‘test’ or which are not in error status.
 (updatestatus!=In\_sync or updatestatus!=error) and name==\*SHC1\*                         | Gives all targets that don't have the updatestatus In\_sync or error and that contains the term SHC1 in their name.
-(updatestatus!=error or updatestatus!=pending) and (name==\*CCU\* or description==\*CCU\*) | Gives all targets that either have the term ‘CCU’ in their name or their description and that either have the updatestatus in state error or pending.
+(updatestatus!=error or updatestatus!=pending) and (name==\*CCU\* or description==\*CCU\*) | Gives all targets that either have the term ‘CCU’ in their name or their description and that either have the _update status_ not in state error or pending.
 
 ![Target Filter Management view](images/ui/target_filter.png)

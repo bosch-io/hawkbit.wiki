@@ -1,7 +1,7 @@
 # Management API
 
 ## Overview
-The Management API is a RESTful API that enables to perform Create/Read/Update/Delete operations for provisioning targets (i.e. devices) and repository content (i.e. software). Based on the Management API you can manage and monitor software update operations via HTTP/HTTPS. The Management API supports Json payload with Hypermedia as well as filtering, sorting and paging. Furthermore the Management API provides permission based access control and standard roles as well as custom role creation.  
+The Management API is a RESTful API that enables to perform Create/Read/Update/Delete operations for provisioning targets (i.e. devices) and repository content (i.e. software). Based on the Management API you can manage and monitor software update operations via HTTP/HTTPS. The _Management API_ supports JSON payload with hypermedia as well as filtering, sorting and paging. Furthermore the Management API provides permission based access control and standard roles as well as custom role creation.  
 
 The API is protected and needs authentication and authorization based on the security concept.
 
@@ -23,12 +23,12 @@ Supported HTTP-methods are:
 Available Management APIs resources are:
 
 * [Targets](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/targets-api-guide.html)
-* [Distributionsets](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsets-api-guide.html)
-* [Distributionsettypes](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsettypes-api-guide.html)
-* [Softwaremodules](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/softwaremodules-api-guide.html)
-* [Softwaremoduletypes](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/softwaremoduletypes-api-guide.html)
+* [Distribution Sets](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsets-api-guide.html)
+* [Distribution Set Types](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsettypes-api-guide.html)
+* [Software Modules](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/softwaremodules-api-guide.html)
+* [Software Module Types](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/softwaremoduletypes-api-guide.html)
 * [Target Tag](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/targettag-api-guide.html)
-* [Distributionset Tag](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsettag-api-guide.html)
+* [Distribution Set Tag](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsettag-api-guide.html)
 * [Rollouts](http://sp.apps.bosch-iot-cloud.com/documentation/developerguide/apispecifications/managementapi/rollouts.html)
 
 
@@ -39,7 +39,7 @@ For all requests an `Authorization` header has to be set.
 * Username: `Tenant\username`
 * Password: `password`
 
-Also have a look to the Security chapter.
+Also have a look to the [Security](https://github.com/eclipse/hawkbit/wiki/Security) chapter.
 
 In addition, for POST and PUT requests the `Content-Type` header has to be set. Accepted content-types are.
 
@@ -50,7 +50,7 @@ In addition, for POST and PUT requests the `Content-Type` header has to be set. 
 
 Besides the relevant data (name, description, createdBy etc.) of a resource entity, a resource entity also has URIs (`_links`) to linked resource entities.
 
-A distributionset entity may have for example URIs to artifacts, softwaremodules, softwaremoduletypes and metadata.
+A _Distribution Set_ entity may have for example URIs to artifacts, _Software Modules_, _Software Module Types_ and metadata.
 
 
 ```json

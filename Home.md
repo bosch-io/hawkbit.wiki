@@ -1,4 +1,4 @@
-[hawkBit](https://projects.eclipse.org/projects/iot.hawkbit) is an domain independent back end solution for rolling out software updates to constrained edge devices as well as more powerful controllers and gateways connected to IP based networking infrastructure.
+[hawkBit](https://projects.eclipse.org/projects/iot.hawkbit) is an domain independent back-end solution for rolling out software updates to constrained edge devices as well as more powerful controllers and gateways connected to IP based networking infrastructure.
 
 [[images/hawkBit.png]]
 
@@ -25,7 +25,7 @@ A more charming argument for software update is that it **enables agile developm
 
 At the time being, this process is **usually handled by the IoT solution itself**, sometimes backed by a full fledged device management system. We believe that this approach generates unnecessary **duplicate work** in the IoT space, in particular when considering the challenges of implementing a safe and reliable remote software update process: the software update process must never fail and also must never be compromised as, at the one hand, it can be used to fix almost any issue/problem on the device but at the same time also poses the greatest security threat if mis-used to introduce malicious code to the device.
 
-In addition we believe the software update process to be relatively **independent from particular application domains** when seen from the back end (cloud) perspective. Updating the software for an entire car may differ from updating the firmware of a single sensor with regard to the connectivity of the device to the cloud and also to the complexity of the software package update process on the device. However, the process of rolling out the software, e.g. uploading an artifact to the repository, assigning it to eligible devices, managing the roll out campaign for a large number of devices, orchestrating content delivery networks to distribute the package, monitoring and reporting the progress of the roll-out and last but not least requirements regarding security and reliability are quite similar.
+In addition we believe the software update process to be relatively **independent from particular application domains** when seen from the back-end (cloud) perspective. Updating the software for an entire car may differ from updating the firmware of a single sensor with regard to the connectivity of the device to the cloud and also to the complexity of the software package update process on the device. However, the process of rolling out the software, e.g. uploading an artifact to the repository, assigning it to eligible devices, managing the roll out campaign for a large number of devices, orchestrating content delivery networks to distribute the package, monitoring and reporting the progress of the roll-out and last but not least requirements regarding security and reliability are quite similar.
 
 Software update itself is often seen as a sub process of general device management. In fact, most device management systems include functionality for triggering groups of devices to perform an update, usually accompanied by an artifact repository and basic reporting and monitoring capabilities. This is true for both systems specifically targeting IoT as well as systems originating from the mobile area.
 
@@ -37,7 +37,7 @@ As a result we have the need for a domain independent solution
 *	that works for the majority of IoT projects
 *	that goes beyond the pure update and handles more complex **roll out strategies** needed by large scale IoT projects.
 *	that at the same time is **focused on software updates** in the IoT space
-*	and that is able able to work on its own for simple scenarios while having the capability to integrate with existing device management systems and protocols.
+*	and that is able to work on its own for simple scenarios while having the capability to integrate with existing device management systems and protocols.
 
 # Requirements to a _cloud ready_ IoT Software Update system
 
