@@ -2,7 +2,7 @@ In this guide we describe how to run a full featured hawkBit setup based on a pr
 
 Note: the example app can in fact be run [stand alone](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbit-example-app). However, only with an embedded H2, no [Device Management Federation API](https://github.com/eclipse/hawkbit/wiki/Device-Management-Federation-API) and no artifact storage.
 
-This guide will focus on a complete setup instead that includes all _hawkBit_ features.
+This guide will focus on a complete setup that includes all _hawkBit_ features.
 
 # System Architecture
 This guide describes a target architecture that is more like one that you will expect in a production system.
@@ -82,9 +82,9 @@ see [example app](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbi
 
 ### Compile & Run example scenario [creation script](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbit-mgmt-api-client) (optional).
 
-This has to be done before the device simulator is started. _hawkBit_ creates the mandatory tenant metadata with first login into either Management UI or API (which is done by this client).
+This has to be done before the device simulator is started. _hawkBit_ creates the mandatory tenant metadata with first login into either _Management UI_ or API (which is done by this client).
 
-However, this is not done by DMF which is in fact used by the device simulator, i.e. with put calling Management first _hawkBit_ would drop all DMF messages as the tenant is unknown.
+However, this is not done by _DMF_ which is in fact used by the device simulator, i.e. without calling _Management API_ first _hawkBit_ would drop all _DMF_ messages as the tenant is unknown.
 
 ### Compile & Run device simulator (optional).
 
