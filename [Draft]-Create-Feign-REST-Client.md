@@ -1,6 +1,6 @@
 # Overview
 
-All hawkbit-update-server REST APIs ([Mgmt API](https://github.com/eclipse/hawkbit/wiki/Management-API), [DDI API](https://github.com/eclipse/hawkbit/wiki/Direct-Device-Integration-API)) based on [Netflix-Feign](https://github.com/Netflix/feign). The hawkbit-update-server provides interfaces for the http communication.  
+All hawkbit-update-server REST APIs ([Mgmt API](https://github.com/eclipse/hawkbit/wiki/Management-API), [DDI API](https://github.com/eclipse/hawkbit/wiki/Direct-Device-Integration-API)) based on [Netflix-Feign](https://github.com/Netflix/feign). The hawkbit examples provides client interfaces for the http communication.  
 
 # Example Feign Client
 You can find a small example Application here [TODO Link].
