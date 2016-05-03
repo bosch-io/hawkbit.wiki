@@ -16,6 +16,7 @@
 - [Overview](https://github.com/eclipse/hawkbit/wiki/guides)
 - [Build & Run complete hawkBit](https://github.com/eclipse/hawkbit/wiki/Run-hawkBit)
 - [Theme Customization](https://github.com/eclipse/hawkbit/wiki/Theme-Customization-Guide)
+- [Create Feign Client](https://github.com/eclipse/hawkbit/wiki/Create-Feign-REST-Client)
 
 # Drafts
 - [Overview](https://github.com/eclipse/hawkbit/wiki/drafts)
