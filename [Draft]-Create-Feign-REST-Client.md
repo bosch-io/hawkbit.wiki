@@ -5,8 +5,8 @@ All hawkbit-update-server REST APIs ([Mgmt API](https://github.com/eclipse/hawkb
 # Example Feign Client
 You can find a small example Application here [TODO Link].
 If you would like to communicate with the hawkbit-update-server, you can create easily your own feign client. 
-What you just need is to set a property and register a handfull beans.
-After the follow steps you can create your own feign client based on Spring-Boot. All prvoided interfaces (TODO Api Projekte verlinken) can be injected.
+What you just need is to set a property and register a handfull beans. The feign client ddi resources are here [TODO link] and the mgmt client resouces are here [TODO link].
+After the follow steps you can create your own feign client based on Spring-Boot. All provided interfaces can be injected.
 
 ## Property
 You have to set the property `hawkbit.url` where hawkbit-update-server is running. The default is `localhost:8080`.
