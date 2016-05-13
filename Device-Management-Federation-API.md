@@ -17,7 +17,7 @@ The user decides who can produce on an exchange and who can create bindings on t
 
 _hawkBit_ will create all necessary queues, exchanges and bindings for the user, making it easy to get started.
 The exchange name for outgoing messages is **dmf.exchange**.
-The queue name for incoming messages is **sp_direct_queue**. The _hawkBit_ answer (if no reply to header is set) to the **sp.direct.exchange** which is bound to the **sp_direct_queue**.
+The queue name for incoming messages is **sp_direct_queue**. Unless a ``reply_to`` header is set, _hawkBit_ will reply on the **sp.direct.exchange** which is bound to the **sp_direct_queue**.
 
 The user can set a ``reply_to`` header (see chapter below), to change the default sender exchange.
 
