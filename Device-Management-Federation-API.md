@@ -13,20 +13,20 @@ Bindings determine how messages get put in this place
 Queues can also be bound to multiple exchanges.  
 
 **Exchanges** are just publish messages.
-The user decide who can produce on an exchange and who can create bindings on that exchange for delivery to a specific queue.
+The user decides who can produce on an exchange and who can create bindings on that exchange for delivery to a specific queue.
 
-For the communication _hawkBit_ will create all necessaries queues, exchanges and the bindings for the user.
-So the start is easily to communicate with _hawkBit_. The exchange name to sending a message is **dmf.exchange**.
-The queue name to receive a message is **sp_direct_queue**. The _hawkBit_ answer (if no reply to header is set) to the **sp.direct.exchange** which is bind to the **sp_direct_queue**.
+_hawkBit_ will create all necessary queues, exchanges and bindings for the user, making it easy to get started.
+The exchange name for outgoing messages is **dmf.exchange**.
+The queue name for incoming messages is **sp_direct_queue**. The _hawkBit_ answer (if no reply to header is set) to the **sp.direct.exchange** which is bound to the **sp_direct_queue**.
 
-The user can set a reply to header (see chapter below), to change the default sender exchange.
+The user can set a ``reply_to`` header (see chapter below), to change the default sender exchange.
 
-In the following chapter the message body, header and properties are described.
+The following chapter describes the message body, header and properties.
 
-Note: the DMF protocol was in its design intended to be open for other non update use cases (e.g. by [Eclipse Hono](https://github.com/eclipse/hono). As a result DMF uses the term **thing** and not **target** but they are actually synonyms in this case.
+Note: the DMF protocol was intended to be open for other non update use cases by design (e.g. [Eclipse Hono](https://github.com/eclipse/hono). As a result, DMF uses the term **thing** and not **target** but they are actually synonyms in this case.
 
-## Message send to _hawkBit_
-All message have to be send to the exchange **dmf.exchange**.
+## Messages sent to _hawkBit_
+All messages have to be sent to the exchange **dmf.exchange**.
 
 ### Message to register a thing
 
@@ -41,7 +41,7 @@ All message have to be send to the exchange **dmf.exchange**.
 | Message Properties                      | Description                      | Type                                | Mandatory                                                    
 |-----------------------------|----------------------------------|-------------------------------------|----------------
 | content_type                 | The content type of the payload  | String                              | true
-| reply_to                     | Exchange to reply to. The default is sp.direct.exchange which is bind to the sp_direct_queue             | String                              | false
+| reply_to                     | Exchange to reply to. The default is sp.direct.exchange which is bound to the sp_direct_queue             | String                              | false
 
 **Example Header**
 
@@ -78,8 +78,8 @@ Possible actionStatus
 
 | Header          | Description                        |                                                
 |-----------------|------------------------------------|
-| DOWNLOAD        | device is downloading               |
-| RETRIEVED       | device management service has retrieved something          |
+| DOWNLOAD        | Device is downloading               |
+| RETRIEVED       | Device management service has retrieved something          |
 | RUNNING         | Update is running                  |
 | FINISHED        | Update process finished successful |
 | ERROR           | Error during update process        |
@@ -123,7 +123,7 @@ Possible actionStatus
 | type=EVENT <br /> tenant=tenant123 <br /> thingId=abc  <br /> topic=CANCEL\_DOWNLOAD   | content_type=application/json  
 
 
-After this message has been send an action status event with either actionStatus=CANCELED or actionStatus=CANCEL_REJECTED has to be returned.
+After this message has been sent, an action status event with either actionStatus=CANCELED or actionStatus=CANCEL_REJECTED has to be returned.
 
 **Example Header and Payload when cancellation is successful**
 
@@ -136,7 +136,7 @@ After this message has been send an action status event with either actionStatus
 "actionId":137,
 "softwareModuleId":17,
 "actionStatus":"CANCELED",
-"message":["The update was cancel."]
+"message":["The update was canceled."]
 }
 ```
 
@@ -151,11 +151,11 @@ After this message has been send an action status event with either actionStatus
 "actionId":137,
 "softwareModuleId":17,
 "actionStatus":"CANCEL_REJECTED",
-"message":["The cancel was not possible since the target sent an unexpected response."]
+"message":["The cancellation was not possible since the target sent an unexpected response."]
 }
 ```
 ## Messages sent by _hawkBit_
-All messages from _hawkBit_ will be sent to the **sp_direct_queue** or the sended reply to property.
+All messages from _hawkBit_ will be sent to the **sp_direct_queue** or the one specified in the ``reply_to`` property.
 
 ### Message sent by _hawkBit_ to initialize an update task
 
