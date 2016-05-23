@@ -180,6 +180,7 @@ Payload Template
 ```json
 {
 "actionId": long,
+"targetSecurityToken": "String",
 "softwareModules":[
     {
     "moduleId": long,
@@ -187,11 +188,16 @@ Payload Template
     "moduleVersion":"String",
     "artifacts":[
         {
+        "filename":"String",
         "urls":{
-            "coap":"String",
-            "http":"String",
-            "https":"String"
-            }
+            "HTTP":"String",
+            "HTTPS":"String"
+            },
+        "hashes":{
+            "md5":"String",
+            "sha1":"String"
+            },
+        "size":long
         }]
     }]
 }
@@ -206,6 +212,7 @@ Payload Template
 ```json
 {
 "actionId":137,
+"targetSecurityToken":"bH7XXAprK1ChnLfKSdtlsp7NOlPnZAYY",
 "softwareModules":[
     {
     "moduleId":7,
@@ -213,9 +220,16 @@ Payload Template
     "moduleVersion":"7.7.7",
     "artifacts":[
         {
+        "filename":"artifact.zip",
         "urls":{
-            "coap":"coap://download-from-url.com",
-            "http":"coap://download-from-url.com"}
+            "HTTP":"http://download-from-url.com",
+            "HTTPS":"https://download-from-url.com"
+            },
+        "hashes":{
+            "md5":"md5hash",
+            "sha1":"sha1hash"
+            },
+        "size":512
         }]
     }]
 }
