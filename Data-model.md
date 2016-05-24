@@ -34,12 +34,12 @@ The public defined entities and their relation which are reflected by the Manage
 [[images/EntityDataModel.png]]
 
 
-# Deleting and Archiving SoftwareModules  
+# Deleting and Archiving Software Modules  
 
-When an user deletes a _SoftwareModule_, the update server cannot simply remove all the corresponding data. Because when the _SoftwareModule_ is already assigned to a _DistributionSet_ or was assigned to a _Target_ in the past, the _hawkBit_  server has to make sure that remains a clean and full update history for every target. The history contains all information (eg. name, version) of the software, which was assigned to a specific _Target_. Obviously storing the binary data of the artifacts is not necessary for the history purpose.
+When a user deletes a _Software Module_, the update server cannot simply remove all the corresponding data. Because when the _Software Module_ is already assigned to a _Distribution Set_ or was assigned to a _Target_ in the past, the _hawkBit_  server has to make sure that remains a clean and full update history for every target. The history contains all information (e.g. name, version) of the software, which was assigned to a specific _Target_. Obviously storing the binary data of the artifacts is not necessary for the history purpose.
 
-The delete process which is performed, when there are historical connections to targets is called **SoftDelete**. This process marks the _Softwaremodule_ as deleted and removes the artifact, but it won't delete the meta data, which describes the SoftwareModule and the associated Artifacts. SoftwareModules, which are marked as delete won't be visible for the user, when he is requesting all SoftwareModules.
+The delete process which is performed, when there are historical connections to targets is called **SoftDelete**. This process marks the _Software Module_ as deleted and removes the artifact, but it won't delete the meta data, which describes the SoftwareModule and the associated Artifacts. SoftwareModules, which are marked as delete won't be visible for the user, when he is requesting all SoftwareModules.
 
-Just in case there are no connections to _DistributionSets_ and targets the server will perform a **HardDelete**. This process deletes all stored data, including all meta information.
+Just in case there are no connections to _Distribution Sets_ and targets the server will perform a **HardDelete**. This process deletes all stored data, including all meta information.
 
 Note: in case of of a _SoftDelete_ the unique constraints are still in place, i.e. you cannot create an entity with the same name/key. This constraint might be removed in future versions because of the impact on the user experience (i.e. he does not see the soft deleted module but cannot create a new one).
