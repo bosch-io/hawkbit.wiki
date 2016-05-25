@@ -6,4 +6,30 @@ A small [simulator application](https://github.com/eclipse/hawkbit/blob/master/e
 Note: A hawkbit application have to be run. Therefore, you can use our [example application](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbit-example-app)
 
 
+### Example Managment API simulator
+
+In the follow code section, you can a see a feign client resource example. The interface extend the orgin api inteface to declare the `@FeignClient`. The `@FeignClient`declares that a REST client with that interface should be created. 
+
+```
+@FeignClient(url = "${hawkbit.url:localhost:8080}/" + MgmtRestConstants.TARGET_V1_REQUEST_MAPPING)
+public interface MgmtTargetClientResource extends MgmtTargetRestApi {
+}
+```
+
+This interface can be autowired and use as a normal java interface:
+
+```
+public class CreateStartedRolloutExample {
+
+    @Autowired
+    private MgmtTargetClientResource targetResource;
+
+
+    public void run() {
+        // create ten targets
+        targetResource.createTargets(new TargetBuilder().controllerId("00-FF-AA-0").name("00-FF-AA-0")
+                .description("Targets used for rollout example").buildAsList(10));
+    }
+
+```
 
