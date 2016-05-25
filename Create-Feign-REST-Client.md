@@ -4,3 +4,6 @@ A small [simulator application](https://github.com/eclipse/hawkbit/blob/master/e
 ](https://github.com/eclipse/hawkbit/wiki/Management-API). 
 
 Note: A hawkbit application have to be run. Therefore, you can use our [example application](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbit-example-app)
+
+
+
