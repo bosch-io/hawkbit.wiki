@@ -33,3 +33,23 @@ public class CreateStartedRolloutExample {
 
 ```
 
+At [hawkbit-example-core-feign-client](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbit-example-core-feign-client) is a spring configuration to auto configure some beans, which can be reused for a own feign client.
+
+```
+@Configuration
+@ConditionalOnClass(Feign.class)
+@Import(FeignClientsConfiguration.class)
+public class FeignClientConfiguration {
+
+    @Bean
+    public ApplicationJsonRequestHeaderInterceptor jsonHeaderInterceptor() {
+        return new ApplicationJsonRequestHeaderInterceptor();
+    }
+
+    @Bean
+    public Contract feignContract() {
+        return new IgnoreMultipleConsumersProducersSpringMvcContract();
+    }
+}
+
+```
