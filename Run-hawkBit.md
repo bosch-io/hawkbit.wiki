@@ -71,7 +71,7 @@ hawkbit.url=localhost:8080
 
 or provide the parameter on command line:
 ```
-hawkbit-mgmt-api-client-##VERSION##.jar --hawkbit.url=YOUR_HOST:PORT
+hawkbit-example-mgmt-simulator-##VERSION##.jar --hawkbit.url=YOUR_HOST:PORT
 ```
 
 ## Compile & Run
