@@ -1,9 +1,12 @@
-Many users have the need for a separation of download and update operation. Examples use cases could be defined maintenance windows that should be as fast as possible or user interaction, e.g. "An update is ready for installation? Do you want to start?". Expected in all of these scenarios is that the update on device goes as fast as possible thus removing the long running download part (especially on constraint networks) helps.
+Many users have the need for a separation of download and update operation. Examples use cases could be defined maintenance windows or required user interaction, e.g. "An update is ready for installation? Do you want to start?". Expected in all of these scenarios is that the update on the device goes as fast as possible thus removing the long running download part (especially on constraint networks) helps.
 
 In order to achieve that functionality we should:
 - Introduce a new [Action.Status](https://github.com/eclipse/hawkbit/blob/master/hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/model/Action.java) `DOWNLOADED`.
-- Call update commends with the option "two face".
-- Actions with that option are on hold at`DOWNLOADED` until the action UPDATE followup is confirmed.
+- Create actions with a new `UpdateType` handling parameter similar to the existing [Action.ActionType](https://github.com/eclipse/hawkbit/blob/master/hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/model/Action.java). I would go for the following `UpdateType`s:
+ - RUN (the old variant, default)
+ - WAIT (the new two face variant.)
+ - AFTER xxxxx (time based switch similar to soft/forced)
+- Actions with that option are on hold at`DOWNLOADED` until the `UpdateType` is set to `RUN `, i.e. I would not intruduce an extra "go for it" command but instead make simply the switch of the option. Again similar for soft/forced.
 
 # Impact on the interfaces:
 ## DDI
@@ -54,13 +57,7 @@ For the actionStatus feedback message we could use a new [ActionStatus](https://
 
 ## Management UI and API
 
-The functionality needed here is similar to the soft/forced switch by means that is possible to define the action handling at action creation time (both single deployment and rollout). 
-
-I would go for the following _Update Handling_:
-
-- IMMEDIATELY (the old variant, default)
-- CONFIRM (the new two face variant)
-- AFTER xxxxx (time based switch similar to soft/forced)
+The functionality needed here is similar to the soft/forced switch by means that is possible to define the action handling at action creation time (both single deployment and rollout) and switch that later on at runtime of the action.
 
 Management API and UI should allow to filter targets on the action state `DOWNLOADED`. Currently that is only possible with defined target filters.
 
