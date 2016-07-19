@@ -55,6 +55,8 @@ For the event from Update Server to DMF client we could use the existing `DOWNLO
 
 For the actionStatus feedback message we could use a new [ActionStatus](https://github.com/eclipse/hawkbit/blob/master/hawkbit-dmf-api/src/main/java/org/eclipse/hawkbit/dmf/json/model/ActionStatus.java) value `DOWNLOADED` which results into a corresponding switch in the repository.
 
+As soon as the update is confirmed we sent out `DOWNLOAD_AND_INSTALL` message again. As with DDI I would not go for an extra/new 'INSTALL' message for maximum robustness, i.e. if somehow the device lost the confirmed/downloaded artifacts it still gets the full information package. This should never happen of course but as always with software update for devices we hope for the best but design for the worst :smile: 
+
 ## Management UI and API
 
 The functionality needed here is similar to the soft/forced switch by means that it is possible to define the `UpdateType` at action creation time (both single deployment and rollout) and switch that later on at runtime of the action.
