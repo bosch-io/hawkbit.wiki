@@ -4,7 +4,7 @@ In order to achieve that functionality we should:
 - Introduce a new [Action.Status](https://github.com/eclipse/hawkbit/blob/master/hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/model/Action.java) `DOWNLOADED`.
 - Create actions with a new `UpdateType` handling parameter similar to the existing [Action.ActionType](https://github.com/eclipse/hawkbit/blob/master/hawkbit-repository/hawkbit-repository-api/src/main/java/org/eclipse/hawkbit/repository/model/Action.java). I would go for the following `UpdateType`s:
  - RUN (the old variant, default)
- - WAIT (the new two face variant.)
+ - WAIT (the new two phase variant.)
  - AFTER xxxxx (time based switch similar to soft/forced)
 - Actions with that option are on hold at`DOWNLOADED` until the `UpdateType` is set to `RUN `, i.e. I would not intruduce an extra "go for it" command but instead make simply the switch of the option. Again similar for soft/forced.
 
