@@ -89,6 +89,6 @@ Rollout management does not care about the new functionality by means you can se
 
 Rollout management considers for threshold computation also the `DOWNLOADED` state, e.g. you can configure that the switch to the next group should be at 50% updated _OR_ 80% downloaded. This can even be used if the actions are created with  `RUN`, i.e. it is sufficient that rollout management is aware of the new state `DOWNLOADED`. That allows rollout management to fulfill its role of managing the system load but does not help with the whole maintenance window idea.
 
-## Rollouts do everything :smile: 
+## Rollouts do everything 
 
 This does not belong here but rollout management could do a lot more than it does today. For the topic at hand it could for instance perform the switch to update per group (both time or threshold based). For example you have 10 maintenance windows and based on that you create a rollout with 10 groups, one per maintenance window. I would recommend to keep that out of the discussion for the time being though.
