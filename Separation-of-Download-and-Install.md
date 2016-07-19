@@ -51,19 +51,19 @@ However, the switch of the action to `DOWNLOADED` is triggered by the device so 
 
 ## DMF
 
-For the event from Update Server to DMF client we could use the existing `DOWNLOAD_AND_INSTALL` message body however introduce a new `topic` header value: `DOWNLOAD`
+For the event from Update Server to DMF client we could use the existing `DOWNLOAD_AND_INSTALL` message body. However, we have to introduce a new `topic` header value: `DOWNLOAD`.
 
-For the actionStatus feedback message we could use a new [ActionStatus](https://github.com/eclipse/hawkbit/blob/master/hawkbit-dmf-api/src/main/java/org/eclipse/hawkbit/dmf/json/model/ActionStatus.java) value `DOWNLOADED` which result into a corresponding switch in the repository.
+For the actionStatus feedback message we could use a new [ActionStatus](https://github.com/eclipse/hawkbit/blob/master/hawkbit-dmf-api/src/main/java/org/eclipse/hawkbit/dmf/json/model/ActionStatus.java) value `DOWNLOADED` which results into a corresponding switch in the repository.
 
 ## Management UI and API
 
-The functionality needed here is similar to the soft/forced switch by means that is possible to define the `UpdateType` at action creation time (both single deployment and rollout) and switch that later on at runtime of the action.
+The functionality needed here is similar to the soft/forced switch by means that it is possible to define the `UpdateType` at action creation time (both single deployment and rollout) and switch that later on at runtime of the action.
 
 Management API and UI should allow to filter targets on the action state `DOWNLOADED`. Currently that is only possible with defined target filters.
 
 # Impact on Soft/Forced switch. 
 
-I would propose to keep forced soft option only once per target. DDI allows to define those separately, e.g.
+I would propose to keep forced/soft option only once per action. DDI allows to define those separately, e.g.
 
 ```
 {
@@ -81,12 +81,12 @@ We have multiple stages here:
 
 ## Rollouts don't care
 
-Rollout Management does not care about that functionality by means you can set `UpdateType` in the rollout as with soft/forced today but group progress continuous to consider only fully completed updates. I will simply take more time as an operator by Mgmt API/UI has to confirm the update. No harm done, everything just works :smile: 
+Rollout management does not care about the new functionality by means you can set `UpdateType` in the rollout as with soft/forced today but group progress calculation continuous to consider only fully completed updates. It will simply take more time as an operator by Mgmt API/UI has to confirm the update. No harm done, everything just works :smile: 
 
-## Rollouts knows about `DOWNLOADED`
+## Rollouts know about `DOWNLOADED`
 
-Rollout Management considers for threshold computation also the `DOWNLOADED` state, e.g. you can configure that the switch to the next group should be at 50% updated _OR_ 80% downloaded. This can even be used if the actions are created with  `RUN`, i.e. it is sufficient that rollout management is aware of the new state `DOWNLOADED`. That allows rollout mangement to full fill its role of management the system load but does not help with the whole maintenance window idea.
+Rollout management considers for threshold computation also the `DOWNLOADED` state, e.g. you can configure that the switch to the next group should be at 50% updated _OR_ 80% downloaded. This can even be used if the actions are created with  `RUN`, i.e. it is sufficient that rollout management is aware of the new state `DOWNLOADED`. That allows rollout management to fulfill its role of managing the system load but does not help with the whole maintenance window idea.
 
-## Rollouts does everything :smile: 
+## Rollouts do everything :smile: 
 
-This does not belong here but rollout management could do a lot more than it does today. For the topic at hand it could for instance perform the switch to update per group time or threshold based. For example you have 10 maintenance windows and based on that you create a rollout with 10 groups, one per maintenance window. I would recommend to keep that out of the discussion for the time being though.
+This does not belong here but rollout management could do a lot more than it does today. For the topic at hand it could for instance perform the switch to update per group (both time or threshold based). For example you have 10 maintenance windows and based on that you create a rollout with 10 groups, one per maintenance window. I would recommend to keep that out of the discussion for the time being though.
