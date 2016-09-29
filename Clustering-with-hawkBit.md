@@ -1,4 +1,4 @@
-This guide provides details on how to change _hawkBit_ to enable clustering. Thus, it will be possible to run multiply instances of _hawkBit_. To enable clustering you will need [Spring Cloud Bus](https://cloud.spring.io/spring-cloud-bus/) and [Redis](http://redis.io/). The Spring Cloud Bus and necessary beans are provided with the example project [hawkbit-example-redis](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbit-example-redis). Nevertheless, you will need are running Redis server. 
+This guide provides details on how to change _hawkBit_ to enable clustering. Thus, it will be possible to run multiply instances of _hawkBit_. To enable clustering you will need [Spring Cloud Bus](https://cloud.spring.io/spring-cloud-bus/) and [Redis](http://redis.io/). The Spring Cloud Bus and necessary beans are provided with the example module [hawkbit-example-redis](https://github.com/eclipse/hawkbit/tree/master/examples/hawkbit-example-redis). Nevertheless, you will need are running Redis server. 
 The following figure gives an overview of how these components work together. 
 
 [[images/hawkBitClustering.png]]
@@ -9,7 +9,7 @@ You have to have a running [Redis](http://redis.io/) server.
 
 # Steps
 ## Uncomment the spring cloud bus property
-Go to …\hawkbit\examples\hawkbit-example-app\src\main\resources\application.properties and uncomment the cloud Bus property.
+Go to …\hawkbit\examples\hawkbit-example-app\src\main\resources\application.properties and uncomment the Cloud Bus property.
 ```
 #Cloud Bus
 spring.cloud.bus.enabled=true
