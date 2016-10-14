@@ -19,6 +19,9 @@ Every node is maintaining its own caches indipendent from other nodes. So there 
 # Known constrains
 
 ## UI sessions
+As of today _hawkBit_ isn't storing user sessions in a shared, clusterwide cache. Session is only bound to the node where the login took place. If this node is going down for whatever reason, the session is lost and the user is forced to login again. 
+In case that's not an option, you can help yoursef by introducing a shared session cache based on e.g. Redis.
+Furthermore _hawkBit_ isn't supporting session stickiness out of the box either. However most of the well known load balancers out there can solve this issue.
 
 ## Caching of download IDs
 
