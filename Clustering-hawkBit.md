@@ -2,6 +2,7 @@ _hawkBit_ is able to run in a cluster with some constraints. This guide provide 
 
 # Big picture 
 
+[[images/overall_cluster.png]]
 
 # Events
 
@@ -15,8 +16,9 @@ Every node is maintaining its own caches indipendent from other nodes. So there 
 # Schedulers
 
 
+# Known constrains
 
-[[images/hawkBitClustering.png]]
+## UI sessions
 
-
+## Caching of download IDs
 
