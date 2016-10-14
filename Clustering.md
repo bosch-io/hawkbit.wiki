@@ -25,3 +25,4 @@ Furthermore _hawkBit_ isn't supporting session stickiness out of the box either.
 
 ## Caching of download IDs
 
+## DoS filter
