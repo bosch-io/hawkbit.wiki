@@ -21,7 +21,7 @@ SCHEDULED                   | This can be used by the target to inform that it s
 RESUMED                     | This can be used by the target to inform that it continued to work on the action.                                                                                                                                                        | RUNNING
 
 # Resource Overview
-The following chapters provide basic examples for the most important resources but we provide also a [detailed resource documentation](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/rootcontroller-api-guide.html).
+The following chapters provide basic examples for the most important resources but we provide also a [detailed resource documentation](https://docs.bosch-iot-rollouts.com/documentation/rest-api/rootcontroller-api-guide.html).
 
 ## Base Poll Resource
 
