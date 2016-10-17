@@ -22,14 +22,14 @@ Supported HTTP-methods are:
 
 Available Management APIs resources are:
 
-* [Targets](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/targets-api-guide.html)
-* [Distribution Sets](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsets-api-guide.html)
-* [Distribution Set Types](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsettypes-api-guide.html)
-* [Software Modules](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/softwaremodules-api-guide.html)
-* [Software Module Types](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/softwaremoduletypes-api-guide.html)
-* [Target Tag](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/targettag-api-guide.html)
-* [Distribution Set Tag](http://sp.apps.bosch-iot-cloud.com/documentation/rest-api/distributionsettag-api-guide.html)
-* [Rollouts](http://sp.apps.bosch-iot-cloud.com/documentation/developerguide/apispecifications/managementapi/rollouts.html)
+* [Targets](https://docs.bosch-iot-rollouts.com/documentation/rest-api/targets-api-guide.html)
+* [Distribution Sets](https://docs.bosch-iot-rollouts.com/documentation/rest-api/distributionsets-api-guide.html)
+* [Distribution Set Types](https://docs.bosch-iot-rollouts.com/documentation/rest-api/distributionsettypes-api-guide.html)
+* [Software Modules](https://docs.bosch-iot-rollouts.com/documentation/rest-api/softwaremodules-api-guide.html)
+* [Software Module Types](https://docs.bosch-iot-rollouts.com/documentation/rest-api/softwaremoduletypes-api-guide.html)
+* [Target Tag](https://docs.bosch-iot-rollouts.com/documentation/rest-api/targettag-api-guide.html)
+* [Distribution Set Tag](https://docs.bosch-iot-rollouts.com/documentation/rest-api/distributionsettag-api-guide.html)
+* [Rollouts](http://https://docs.bosch-iot-rollouts.com/documentation/developerguide/apispecifications/managementapi/rollouts.html)
 
 
 ## Headers
