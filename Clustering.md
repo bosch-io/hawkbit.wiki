@@ -6,7 +6,7 @@ _hawkBit_ is able to run in a cluster with some constraints. This guide provides
 
 # Events
 
-Event communication between nodes is based on [Spring Cloud Bus](https://cloud.spring.io/spring-cloud-bus/) and [Spring Cloud Stream](http://docs.spring.io/spring-cloud-stream/docs/current/reference/htmlsingle/). The [binder implementation](https://github.com/spring-cloud/spring-cloud-stream-binder-rabbit) is RabbitMQ. Every node gets his own queue to receive cluster events, the payload is JSON.
+Event communication between nodes is based on [Spring Cloud Bus](https://cloud.spring.io/spring-cloud-bus/) and [Spring Cloud Stream](http://docs.spring.io/spring-cloud-stream/docs/current/reference/htmlsingle/). Currently there are two binder implementations available: [RabbitMQ](https://github.com/spring-cloud/spring-cloud-stream-binder-rabbit) and [Kafka](https://github.com/spring-cloud/spring-cloud-stream-binder-kafka). Hawkbit uses RabbitMQ as its binder implementation. Every node gets his own queue to receive cluster events, the payload is JSON.
 If an event is thrown locally at one node, it will be automatically delivered to all other available nodes via the Spring Cloud Bus's topic exchange:
 
 [[images/eventing-within-cluster.png]]
