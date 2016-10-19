@@ -32,7 +32,7 @@ The downloadId is generated and stored in the DownloadIdCache. It is used for do
 In _hawkbit_ exists an interface called "DownloadIdCache" and one implementation of it: "DefaultDonwloadIdCache". This default implementation can't be used within a cluster. Its containing data is only available inside one node and can't be shared with other nodes. E.g. the downloadId which is stored in this cache after authentication on node A can only be used for downloading the artifact by node A.
 In a cluster-capable environment this fact can lead to issues as it could happen, that the downloadId is stored on node A and node B would like to download the artifact by means of the downloadId which is not available on node B. To solve this issue you can use a cluster-shared cache e.g. Redis or create a new cluster-aware implementation of the interface "DownloadIdCache".
 
-## Denial-of-service (DoS) filter
+## Denial-of-Service (DoS) filter
 _hawkbit_ owns the feature of guarding itself from DoS attacks. It reduces the maximum number of requests per seconds which can be configured for read and write requests.
 This mechanism is only working for every node separately, i.e. in a cluster environment the worst-case behaviour would be that the maximum number of requests per seconds will be increased to its product if every request is handled by a different node.
 The same constraint exists with the validator to check if a user tried too many logins within a defined period of time.
