@@ -11,10 +11,14 @@ If an event is thrown locally at one node, it will be automatically delivered to
 
 [[images/eventing-within-cluster.png]]
 
+Via the ServiceMatcher you can check whether an event happened locally at one node or on a different node.
+`serviceMatcher.isFromSelf(event)`
+
 # Caching
 
 Every node is maintaining its own caches independent from other nodes. So there is no globally shared/synchronized cache instance within the cluster. In order to keep nodes in sync a TTL (time to live) is set for all caches to ensure that after some time the cache is refreshed from the database.
-Of course you can implement a shared cache, e.g. Redis.
+Of course you can implement a shared cache, e.g. Redis. 
+See [CacheAutoConfiguration](https://github.com/eclipse/hawkbit/blob/master/hawkbit-autoconfigure/src/main/java/org/eclipse/hawkbit/autoconfigure/cache/CacheAutoConfiguration.java)
 
 # Schedulers
 
