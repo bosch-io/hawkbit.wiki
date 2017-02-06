@@ -1,2 +1,2 @@
 **Eclipse hawkBit**  
-[Project Page](https://projects.eclipse.org/projects/iot.hawkbit)
+[Project Page](https://www.eclipse.org/hawkbit)
